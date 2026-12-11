@@ -71,6 +71,9 @@ Run `make compare` to compare freshly generated output to the data currently
 published at data.firefox.com. This can be useful when upgrading packages or
 refactoring code, for example.
 
+Both commands regenerate *./target* from scratch and never upload, even when
+`GCS_BUCKET_NAME` is set.
+
 ## Deployment
 
 ### Google Cloud
