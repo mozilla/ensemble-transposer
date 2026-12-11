@@ -19,7 +19,7 @@ const urlPlaceholderDefaults = {
     HARDWARE_PATH: 'hardware',
 };
 
-const gcsStorage = process.env.GCS_BUCKET_NAME ? new Storage() : null;
+const gcsStorage = !process.env.LOCAL_OUTPUT && process.env.GCS_BUCKET_NAME !== undefined ? new Storage() : null;
 
 async function runWithConcurrency(tasks, limit) {
     const results = [];

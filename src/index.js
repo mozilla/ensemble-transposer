@@ -6,11 +6,12 @@ const processData = require('./processData');
 
 
 exports.default = async () => {
-    // Without this, a deployment still configured for S3 would quietly write
-    // to ./target and exit successfully while the bucket goes stale.
-    if (process.env.AWS_BUCKET_NAME && !process.env.GCS_BUCKET_NAME) {
+    // A misconfigured deployment would otherwise quietly write to ./target and
+    // exit successfully while the bucket goes stale.
+    const configError = getOutputConfigError();
+    if (configError) {
         // eslint-disable-next-line no-console
-        console.error('Error: S3 output was removed in 4.0.0. Set GCS_BUCKET_NAME to upload to GCS, or unset AWS_BUCKET_NAME to write to ./target.');
+        console.error(`Error: ${configError}`);
         // eslint-disable-next-line n/no-process-exit
         process.exit(1);
     }
@@ -63,5 +64,17 @@ exports.default = async () => {
 
         // eslint-disable-next-line n/no-process-exit
         process.exit(1);
+    }
+}
+
+function getOutputConfigError() {
+    if (process.env.LOCAL_OUTPUT) return;
+
+    if (process.env.GCS_BUCKET_NAME === '') {
+        return 'GCS_BUCKET_NAME is set but empty. Set it to a bucket name, or unset it to write to ./target.';
+    }
+
+    if (process.env.AWS_BUCKET_NAME && process.env.GCS_BUCKET_NAME === undefined) {
+        return 'S3 output was removed in 4.0.0. Set GCS_BUCKET_NAME to upload to GCS, or unset AWS_BUCKET_NAME to write to ./target.';
     }
 }
