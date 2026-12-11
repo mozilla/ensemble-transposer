@@ -18,7 +18,7 @@
     "main": "src/index.js",
     "scripts": {
         "start": "node --env-file-if-exists=.env --eval \"require('./src').default();\"",
-        "generate:local": "rm -rf target && GCS_BUCKET_NAME= npm start",
+        "generate:local": "rm -rf target && LOCAL_OUTPUT=1 npm start",
         "test": "npm run lint && npm run mocha",
         "lint": "eslint .",
         "premocha": "npm run generate:local",
