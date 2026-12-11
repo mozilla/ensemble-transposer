@@ -18,11 +18,12 @@
     "main": "src/index.js",
     "scripts": {
         "start": "node --env-file-if-exists=.env --eval \"require('./src').default();\"",
+        "generate:local": "rm -rf target && GCS_BUCKET_NAME= npm start",
         "test": "npm run lint && npm run mocha",
         "lint": "eslint .",
-        "premocha": "npm start",
+        "premocha": "npm run generate:local",
         "mocha": "mocha src/tests/standard",
-        "precompare": "npm start",
+        "precompare": "npm run generate:local",
         "compare": "mocha src/tests/special/api-equivalence.test.js",
         "posttest": "npm audit || true"
     },

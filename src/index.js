@@ -6,6 +6,15 @@ const processData = require('./processData');
 
 
 exports.default = async () => {
+    // Without this, a deployment still configured for S3 would quietly write
+    // to ./target and exit successfully while the bucket goes stale.
+    if (process.env.AWS_BUCKET_NAME && !process.env.GCS_BUCKET_NAME) {
+        // eslint-disable-next-line no-console
+        console.error('Error: S3 output was removed in 4.0.0. Set GCS_BUCKET_NAME to upload to GCS, or unset AWS_BUCKET_NAME to write to ./target.');
+        // eslint-disable-next-line n/no-process-exit
+        process.exit(1);
+    }
+
     const datasetConfigDirectory = path.join(__dirname, '../config/datasets');
     const configFilenames = fs.readdirSync(datasetConfigDirectory);
 
