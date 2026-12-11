@@ -1,6 +1,6 @@
 {
     "name": "ensemble-transposer",
-    "version": "3.5.0",
+    "version": "4.0.0",
     "private": true,
     "description": "ensemble-transposer re-formats existing data so that it can be used by the Firefox Public Data Report.",
     "repository": {
@@ -13,35 +13,33 @@
     },
     "homepage": "https://github.com/mozilla/ensemble-transposer#readme",
     "engines": {
-        "node": ">=8.16.2"
+        "node": ">=24"
     },
     "main": "src/index.js",
     "scripts": {
-        "start": "node --eval \"require('./src').default();\"",
+        "start": "node --env-file-if-exists=.env --eval \"require('./src').default();\"",
+        "generate:local": "rm -rf target && LOCAL_OUTPUT=1 npm start",
         "test": "npm run lint && npm run mocha",
-        "lint": "eslint --ext=.js,.json .",
-        "premocha": "npm start",
+        "lint": "eslint .",
+        "premocha": "npm run generate:local",
         "mocha": "mocha src/tests/standard",
-        "precompare": "npm start",
+        "precompare": "npm run generate:local",
         "compare": "mocha src/tests/special/api-equivalence.test.js",
         "posttest": "npm audit || true"
     },
     "dependencies": {
-        "@google-cloud/storage": "^6.9.5",
-        "aws-sdk": "^2.1692.0",
-        "big.js": "5.2.2",
-        "dotenv": "8.2.0",
-        "fs-extra": "^11.1.1",
-        "memoizee": "0.4.14",
-        "node-fetch": "^2.7.0"
+        "@google-cloud/storage": "^9.0.0",
+        "big.js": "^7.0.1"
     },
     "devDependencies": {
-        "chai": "4.2.0",
-        "deep-equal-in-any-order": "1.0.28",
-        "eslint": "7.32.0",
-        "eslint-plugin-json": "2.1.2",
-        "eslint-plugin-mocha": "7.0.1",
-        "eslint-plugin-node": "11.1.0",
-        "mocha": "8.4.0"
+        "@eslint/js": "^10.0.1",
+        "@eslint/json": "^2.1.2",
+        "@stylistic/eslint-plugin": "^6.1.0",
+        "chai": "^6.3.0",
+        "deep-equal-in-any-order": "^2.2.0",
+        "eslint": "^10.16.0",
+        "eslint-plugin-n": "^18.6.0",
+        "globals": "^17.15.0",
+        "mocha": "^12.0.3"
     }
 }

@@ -1,9 +1,6 @@
-require('dotenv').config();
-
-const fetch = require('node-fetch');
-const S3 = require('aws-sdk/clients/s3');
+const fs = require('fs/promises');
+const path = require('path');
 const {Storage} = require('@google-cloud/storage');
-const fse = require('fs-extra');
 
 const QuantumFormatter = require('./formatters/QuantumFormatter');
 const BabbageFormatter = require('./formatters/BabbageFormatter');
@@ -12,13 +9,7 @@ const RedashFormatter = require('./formatters/RedashFormatter');
 const timePrecision = 5;
 const uploadConcurrency = 10;
 
-const gcsStorage = process.env.GCS_BUCKET_NAME !== undefined ? new Storage() : null;
-const s3Client = process.env.AWS_BUCKET_NAME !== undefined ? new S3({
-    apiVersion: '2006-03-01',
-    region: process.env.AWS_REGION,
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-}) : null;
+const gcsStorage = !process.env.LOCAL_OUTPUT && process.env.GCS_BUCKET_NAME !== undefined ? new Storage() : null;
 
 async function runWithConcurrency(tasks, limit) {
     const results = [];
@@ -108,26 +99,16 @@ function writeData(filename, data) {
         var bucketName;
         var uploadPromise;
 
-        if (process.env.GCS_BUCKET_NAME !== undefined) {
+        if (gcsStorage) {
             protocol = 'gs'
             bucketName = process.env.GCS_BUCKET_NAME;
             uploadPromise = gcsStorage.bucket(bucketName).file(filename).save(data, {contentType: 'application/json'});
-        } else if (process.env.AWS_BUCKET_NAME !== undefined) {
-            protocol = 's3'
-            bucketName = process.env.AWS_BUCKET_NAME;
-
-            const objectParams = {
-                Bucket: bucketName,
-                Key: filename,
-                Body: data,
-                ContentType: 'application/json',
-            };
-
-            uploadPromise = s3Client.putObject(objectParams).promise();
         } else {
             protocol = 'file'
             bucketName = `${process.cwd()}/target`
-            uploadPromise = fse.outputFile(`${bucketName}/${filename}`, data);
+            const outputPath = `${bucketName}/${filename}`;
+            uploadPromise = fs.mkdir(path.dirname(outputPath), { recursive: true })
+                .then(() => fs.writeFile(outputPath, data));
         }
 
         uploadPromise.then(() => {

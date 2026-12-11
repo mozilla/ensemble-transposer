@@ -1,4 +1,0 @@
-package-lock.json
-
-# Reverse matches (i.e., DO NOT ignore these files)
-!.eslintrc.js
