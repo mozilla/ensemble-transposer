@@ -74,7 +74,7 @@ function getOutputConfigError() {
         return 'GCS_BUCKET_NAME is set but empty. Set it to a bucket name, or unset it to write to ./target.';
     }
 
-    if (process.env.AWS_BUCKET_NAME && process.env.GCS_BUCKET_NAME === undefined) {
+    if (process.env.AWS_BUCKET_NAME !== undefined && process.env.GCS_BUCKET_NAME === undefined) {
         return 'S3 output was removed in 4.0.0. Set GCS_BUCKET_NAME to upload to GCS, or unset AWS_BUCKET_NAME to write to ./target.';
     }
 }
