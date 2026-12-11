@@ -51,38 +51,27 @@ labels.
 ### Setup
 
 1. Install [Docker](https://docs.docker.com/install/)
-2. Create a new [Amazon S3](https://aws.amazon.com/s3/) bucket
-3. Copy *.env-dist* to *.env* and provide values for all environment variables
+2. Copy *.env-dist* to *.env*. Set `GCS_BUCKET_NAME` to upload to a [Google Cloud
+   Storage](https://cloud.google.com/storage) bucket, or leave it unset to write
+   output to *./target*
+
+To run outside of Docker, use Node.js 24 (`nvm use`), run `npm install`, and then
+use the npm scripts (`npm start`, `npm test`, `npm run compare`) directly.
 
 ### Inspecting output
 
-Run `make start` and inspect that data that is uploaded to S3.
+Run `make start` and inspect the data that is written to your GCS bucket or to
+*./target*.
 
 ### Testing
 
 Run `make test` to lint code and run standard tests.
 
-Run `make compare` to compare the data in your S3 bucket to the data in the
-production S3 bucket. This can be useful when upgrading packages or refactoring
-code, for example.
+Run `make compare` to compare freshly generated output to the data currently
+published at data.firefox.com. This can be useful when upgrading packages or
+refactoring code, for example.
 
 ## Deployment
-
-### AWS
-
-This project was originally meant to be run as a cloud task, like a Lambda function or
-Google Cloud Function. The main function is specified as the value of `main` in
-*package.json*. Most services read this value and do the right thing. If not,
-you may need to manually point your service to that function.
-
-Before triggering the function, be sure to create an [Amazon
-S3](https://aws.amazon.com/s3/) bucket and set the following environment
-variables:
-
-* `AWS_BUCKET_NAME`
-* `AWS_REGION`
-* `AWS_ACCESS_KEY_ID`
-* `AWS_SECRET_ACCESS_KEY`
 
 ### Google Cloud
 
@@ -95,8 +84,8 @@ Storage](https://cloud.google.com/storage) bucket and set the following environm
 
 ### Other
 
-When neither `AWS_BUCKET_NAME` nor `GCS_BUCKET_NAME` are present in the environment, this project
-will write data to `./target`, which can then be copied to otherwise unsupported systems.
+When `GCS_BUCKET_NAME` is not set, this project will write data to `./target`, which can then be
+copied to otherwise unsupported systems.
 
 ## Notes
 
