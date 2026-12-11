@@ -1,10 +1,5 @@
-const fetch = require("node-fetch");
 const fs = require('fs');
 const path = require('path');
-const { promisify } = require('util');
-
-
-const readFilePromisified = promisify(fs.readFile);
 
 function getDatasetNames() {
     const datasetConfigDirectory = path.join(
@@ -22,7 +17,7 @@ function getDatasetNames() {
 }
 
 async function getPlatforms(datasetName) {
-    const datasetConfig = JSON.parse(await readFilePromisified(path.join(
+    const datasetConfig = JSON.parse(await fs.promises.readFile(path.join(
         __dirname,
         `../../config/datasets/${datasetName}.json`
     ), 'utf-8'));
@@ -31,7 +26,7 @@ async function getPlatforms(datasetName) {
 }
 
 async function getDevelopmentJSON(identifier) {
-    const Body = await readFilePromisified(`target/datasets/${identifier}/index.json`);
+    const Body = await fs.promises.readFile(`target/datasets/${identifier}/index.json`);
     return JSON.parse(Body);
 }
 

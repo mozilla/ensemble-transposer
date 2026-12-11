@@ -1,20 +1,26 @@
-const fetch = require("node-fetch");
 const Formatter = require('./Formatter');
-const memoize = require('memoizee');
 
 
 module.exports = class extends Formatter {
     constructor(...args) {
         super(...args);
         this.apiVersion = '2.0.0';
+        this.rawMetricCache = new Map();
+    }
 
-        this.getRawMetric = memoize(async metricName => {
-            const visualization = this.getVisualization(metricName);
-            const apiKey = visualization.query.api_key;
-            const endpoint = `https://sql.telemetry.mozilla.org/api/queries/${metricName}/results.json?api_key=${apiKey}`;
-            const response = await fetch(endpoint);
-            return await response.json()
-        });
+    getRawMetric(metricName) {
+        if (!this.rawMetricCache.has(metricName)) {
+            this.rawMetricCache.set(metricName, this.fetchRawMetric(metricName));
+        }
+        return this.rawMetricCache.get(metricName);
+    }
+
+    async fetchRawMetric(metricName) {
+        const visualization = this.getVisualization(metricName);
+        const apiKey = visualization.query.api_key;
+        const endpoint = `https://sql.telemetry.mozilla.org/api/queries/${metricName}/results.json?api_key=${apiKey}`;
+        const response = await fetch(endpoint);
+        return await response.json()
     }
 
     async getSummary() {
@@ -78,7 +84,7 @@ module.exports = class extends Formatter {
     }
 
     clearCache() {
-        this.getRawMetric.clear();
+        this.rawMetricCache.clear();
     }
 
     checkForErrors() {
