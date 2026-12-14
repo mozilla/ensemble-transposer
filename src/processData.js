@@ -12,6 +12,16 @@ const RedashFormatter = require('./formatters/RedashFormatter');
 const timePrecision = 5;
 const uploadConcurrency = 10;
 
+// Path inside the bucket (or ./target) that all output is written under.
+const outputPrefix = (process.env.OUTPUT_PREFIX || 'datasets').replace(/^\/+|\/+$/g, '');
+
+// Defaults for ${NAME} placeholders in config URLs. A non-empty environment
+// variable with the same name takes precedence.
+const urlPlaceholderDefaults = {
+    USER_ACTIVITY_PATH: 'user_activity',
+    HARDWARE_PATH: 'hardware',
+};
+
 const gcsStorage = process.env.GCS_BUCKET_NAME !== undefined ? new Storage() : null;
 const s3Client = process.env.AWS_BUCKET_NAME !== undefined ? new S3({
     apiVersion: '2006-03-01',
@@ -40,7 +50,7 @@ module.exports = async (datasetName, datasetConfig) => {
 
         let annotations;
         if (datasetConfig.sources[platform].annotations && datasetConfig.sources[platform].annotations.url) {
-            annotations = await getJSON(datasetConfig.sources[platform].annotations.url);
+            annotations = await getJSON(fillURLPlaceholders(datasetConfig.sources[platform].annotations.url));
         }
 
         const format = datasetConfig.sources[platform].data.format;
@@ -67,14 +77,14 @@ module.exports = async (datasetName, datasetConfig) => {
         const writeTasks = [];
 
         writeTasks.push(() => writeData(
-            `datasets/${platform}/${datasetName}/index.json`,
+            `${outputPrefix}/${platform}/${datasetName}/index.json`,
             JSON.stringify(summary),
         ));
 
         for (const categoryName of summary.categories) {
             for (const metricName of summary.metrics) {
 
-                const filename = `datasets/${platform}/${datasetName}/${categoryName}/${metricName}/index.json`;
+                const filename = `${outputPrefix}/${platform}/${datasetName}/${categoryName}/${metricName}/index.json`;
                 const metric = await formatter.getMetric(categoryName, metricName);
                 const body = JSON.stringify(metric);
 
@@ -89,9 +99,19 @@ module.exports = async (datasetName, datasetConfig) => {
     }
 }
 
+function fillURLPlaceholders(url) {
+    return url.replace(/\$\{(\w+)\}/g, (placeholder, name) => {
+        const value = process.env[name] || urlPlaceholderDefaults[name];
+        if (value === undefined) {
+            throw new Error(`No value for ${placeholder} in URL ${url}`);
+        }
+        return value;
+    });
+}
+
 function parseDataURL(urlConfig) {
-    if (typeof urlConfig === 'string') return urlConfig;
-    return urlConfig.base + '?' + Object.keys(urlConfig.query).map(q => {
+    if (typeof urlConfig === 'string') return fillURLPlaceholders(urlConfig);
+    return fillURLPlaceholders(urlConfig.base) + '?' + Object.keys(urlConfig.query).map(q => {
         return `${q}=${process.env[urlConfig.query[q]]}`;
     }).join('&');
 }
