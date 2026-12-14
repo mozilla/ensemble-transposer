@@ -14,7 +14,8 @@ build:
 	docker image build --tag ensemble-transposer .
 
 start: build
-	docker container run --rm --tty --env-file=.env ensemble-transposer npm start
+	docker container run --rm --tty --env-file=.env \
+	--volume "$(CURDIR)/target:/app/target" ensemble-transposer npm start
 
 lint: build
 	docker container run --rm --tty ensemble-transposer npm run lint
