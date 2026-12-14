@@ -6,6 +6,9 @@ const { promisify } = require('util');
 
 const readFilePromisified = promisify(fs.readFile);
 
+// Must match the prefix used in processData.js.
+const outputPrefix = (process.env.OUTPUT_PREFIX || 'datasets').replace(/^\/+|\/+$/g, '');
+
 function getDatasetNames() {
     const datasetConfigDirectory = path.join(
         __dirname,
@@ -31,7 +34,7 @@ async function getPlatforms(datasetName) {
 }
 
 async function getDevelopmentJSON(identifier) {
-    const Body = await readFilePromisified(`target/datasets/${identifier}/index.json`);
+    const Body = await readFilePromisified(`target/${outputPrefix}/${identifier}/index.json`);
     return JSON.parse(Body);
 }
 

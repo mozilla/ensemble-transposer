@@ -98,6 +98,26 @@ Storage](https://cloud.google.com/storage) bucket and set the following environm
 When neither `AWS_BUCKET_NAME` nor `GCS_BUCKET_NAME` are present in the environment, this project
 will write data to `./target`, which can then be copied to otherwise unsupported systems.
 
+### Output path
+
+All output is written under the path in `OUTPUT_PREFIX`, which defaults to `datasets`.
+For example, `GCS_BUCKET_NAME=my-bucket` with `OUTPUT_PREFIX=v2/datasets`
+writes to `gs://my-bucket/v2/datasets/[platform]/[datasetName]/...`.
+
+### Source paths
+
+URLs in *config/datasets* can contain `${NAME}` placeholders. Each one is replaced with the
+environment variable of the same name, or with the default in *src/processData.js* when the variable
+is unset or empty. The current placeholders pick which export a dataset reads from:
+
+| Placeholder          | Default         | Datasets                       |
+|----------------------|-----------------|--------------------------------|
+| `USER_ACTIVITY_PATH` | `user_activity` | user-activity, usage-behavior  |
+| `HARDWARE_PATH`      | `hardware`      | hardware                       |
+
+For example, `USER_ACTIVITY_PATH=user_activity_v2` reads from
+`https://analysis-output.telemetry.mozilla.org/public-data-report/user_activity_v2/`.
+
 ## Notes
 
 ### Versioning

@@ -2,7 +2,7 @@
     "sources": {
         "desktop": {
             "data": {
-                "url": "https://analysis-output.telemetry.mozilla.org/public-data-report/user_activity/fxhealth.json",
+                "url": "https://analysis-output.telemetry.mozilla.org/public-data-report/${USER_ACTIVITY_PATH}/fxhealth.json",
                 "format": "quantum"
             },
             "annotations": {
