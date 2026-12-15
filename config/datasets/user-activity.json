@@ -12,8 +12,8 @@
     },
     "options": {
         "title": "User Activity",
-        "description": "Usage Behavior is a weekly report describing ways in which users are interacting with the web.",
-        "metaDescription": "The state of the Firefox userbase, including user totals, usage hours, and version adoption. Use our public data to improve your Firefox support!",
+        "description": "User Activity is a weekly report of how many people use Firefox and which languages Firefox Desktop users choose.",
+        "metaDescription": "The state of the Firefox userbase, including user totals and top languages. Use our public data to improve your Firefox support!",
         "defaultCategory": "Worldwide",
         "metrics": {
             "MAU": {
