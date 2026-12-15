@@ -25,7 +25,7 @@ are also welcome to run ensemble-transposer yourself and host the re-formatted
 data elsewhere.
 
 * **Valid `platform` values:** *desktop*
-* **Valid `datasetName` values:** *hardware*, *user-activity*, *usage-behavior*
+* **Valid `datasetName` values:** *hardware*, *user-activity*
 * **Valid `categoryName` values:** Listed in the output of the
   */datasets/[platform]/[datasetName]* endpoint
 * **Valid `metricName` values:** Listed in the output of the
@@ -40,7 +40,7 @@ dataset and a list of all metrics within it.
 
 ### /datasets/[platform]/[datasetName]/[categoryName]/[metricName]/index.json
 
-For example: https://data.firefox.com/datasets/desktop/user-activity/Italy/YAU/index.json
+For example: https://data.firefox.com/datasets/desktop/user-activity/Italy/MAU/index.json
 
 Everything you need to know about a given metric in a given category. For
 example, this includes a title, a description, and a set of suggested axis
@@ -104,7 +104,7 @@ is unset or empty. The current placeholders pick which export a dataset reads fr
 
 | Placeholder          | Default         | Datasets                       |
 |----------------------|-----------------|--------------------------------|
-| `USER_ACTIVITY_PATH` | `user_activity` | user-activity, usage-behavior  |
+| `USER_ACTIVITY_PATH` | `user_activity` | user-activity                  |
 | `HARDWARE_PATH`      | `hardware`      | hardware                       |
 
 For example, `USER_ACTIVITY_PATH=user_activity_v2` reads from
