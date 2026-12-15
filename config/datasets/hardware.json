@@ -434,6 +434,10 @@
                             "to": "macOS Tahoe"
                         },
                         {
+                            "from": "Darwin-27.x",
+                            "to": "macOS Golden Gate"
+                        },
+                        {
                             "from": "Darwin-Other",
                             "to": "macOS Other"
                         }
