@@ -28,42 +28,11 @@
                     }
                 }
             },
-            "avg_daily_usage(hours)": {
-                "title": "Daily Usage",
+            "locale": {
+                "title": "Top Languages",
                 "description": [
-                    "Daily Usage shows the hours spent browsing for a typical Firefox Desktop client in a typical day of use. Globally, the typical Firefox client averages around 4.5 hours of use per day."
-                ],
-                "type": "line",
-                "axes": {
-                    "y": {
-                        "unit": "hours per day"
-                    }
-                }
-            },
-            "avg_intensity": {
-                "title": "Average Intensity",
-                "description": [
-                    "Intensity shows how many days per week users use Firefox Desktop. Overall, the typical Firefox client uses the browser 3.5 days per week."
-                ],
-                "type": "line",
-                "axes": {
-                    "y": {
-                        "unit": "intensity"
-                    }
-                }
-            },
-            "pct_new_user": {
-                "title": "New Profile Rate",
-                "description": [
-                    "New Profile Rate measures how often new Firefox Desktop profiles are created. A profile is the folder Firefox uses to store your add-ons, settings, and other customizations; essentially, your browser's identity.",
-                    "We measure profiles rather than “new users” because Firefox doesn't track individuals. Profiles let us understand how the browser is used without identifying who's using it. It makes our job harder, but we think your privacy is worth it."
-                ],
-                "type": "line"
-            },
-            "pct_latest_version": {
-                "title": "Latest Version",
-                "description": [
-                    "Latest Version shows the percentage of Firefox Desktop clients running the latest version of Firefox or greater (for that week). Firefox typically releases major updates roughly every 30 days and generally releases on Tuesdays."
+                    "Top Languages shows the distribution of the top 5 language settings for Firefox Desktop.",
+                    "Worldwide, English (US) is the most common, followed by German and French."
                 ],
                 "type": "line",
                 "axes": {
@@ -76,12 +45,8 @@
         "dashboard": {
             "sectioned": false,
             "metrics": [
-                "YAU",
                 "MAU",
-                "avg_daily_usage(hours)",
-                "avg_intensity",
-                "pct_new_user",
-                "pct_latest_version"
+                "locale"
             ]
         }
     }
