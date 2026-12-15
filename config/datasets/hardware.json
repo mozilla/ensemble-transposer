@@ -17,7 +17,7 @@
         "metrics": {
             "resolution": {
                 "title": "Display Resolution",
-                "description": "Two display resolutions, 1920x1080px and 1366x768px, stand out as the most highly-used, with the former showing an upward trend.",
+                "description": "1920x1080px is by far the most common display resolution, used by about half of our users. 1366x768px is a distant 2^nd^ and declining.",
                 "patterns": {
                     "fields": "^resolution_",
                     "populations": ".*?_(.*)"
@@ -204,7 +204,7 @@
             "gpuVendor": {
                 "title": "GPU Vendor",
                 "description": [
-                    "Intel makes up the largest part of the desktop GPU market, accounting for over 65% of our release Desktop population. AMD and Nvidia come in virtually tied for 2^nd^.",
+                    "Intel makes most of the primary GPUs in our release Desktop population. AMD and NVIDIA are roughly tied for 2^nd^.",
                     "Note: this report only includes the primary GPU for each machine. Any supplemental GPUs are not included and this report is not representative of accelerated graphics."
                 ],
                 "patterns": {
@@ -220,7 +220,7 @@
             },
             "cpuSpeed": {
                 "title": "CPU Speeds",
-                "description": "About 20% of users have processors with clock speeds between 2.3 GHz and 2.69 GHz.",
+                "description": "About 25% of users have processors with clock speeds between 2.3 GHz and 2.69 GHz.",
                 "patterns": {
                     "fields": "^cpuSpeed",
                     "populations": ".*?_(.*)"
@@ -282,7 +282,7 @@
             },
             "ram": {
                 "title": "Memory",
-                "description": "The most popular memory sizes are 8GB and 16GB, with almost one-third and one-fifth of our Release users, respectively.",
+                "description": "8GB and 16GB are the most popular memory sizes, together covering over half of our Release users.",
                 "patterns": {
                     "fields": "^ram_",
                     "populations": ".*?_(.*)"
@@ -302,7 +302,7 @@
             },
             "cpuCores": {
                 "title": "CPU Cores",
-                "description": "Nearly 34% of users have machines with two physical cores, and an additional 34% of users have machines with four physical cores.",
+                "description": "Four physical cores is the most common configuration. Machines with six or more cores are a growing share, now over 40% of our Release users.",
                 "patterns": {
                     "fields": "^cpuCores_",
                     "populations": ".*?_(.*)"
@@ -316,7 +316,7 @@
             },
             "cpuVendor": {
                 "title": "CPU Vendor",
-                "description": "Intel leads the share of CPUs found in our Release users, with about 82% of profiles, while AMD follows behind with about 14%.",
+                "description": "Intel makes most of the CPUs found in our Release users' machines, with AMD a distant but growing 2^nd^.",
                 "patterns": {
                     "fields": "^cpuVendor",
                     "populations": ".*?_(.*)"
@@ -342,7 +342,7 @@
             },
             "osName": {
                 "title": "Operating System",
-                "description": "Windows 10 and Windows 11 are the most popular operating systems, accounting for around 75% of our users.",
+                "description": "Windows 11 is the most popular operating system, used by about half of our users, followed by a declining Windows 10. Together they account for over 80%.",
                 "patterns": {
                     "fields": "^osName_",
                     "populations": ".*?_(.*)"
